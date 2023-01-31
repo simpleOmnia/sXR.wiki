@@ -30,5 +30,5 @@ The VR camera assembly contains the vr camera and representations of the left an
 SimpleXR relies (perhaps too heavily) on singletons for most of its functionality. Singletons are simply classes that can only have one active instance, with subsequent objects containing the same singleton being deleted. For the most part, users will not need to access sXR's backend, but some more advanced users may find some of the public fields advantageous for debugging. 
 
 ## Event System
-![event](https://github.com/unity-sXR/ReadmeImages/blob/main/sxrBackend.png)
+![event](https://github.com/unity-sXR/ReadmeImages/blob/main/eventSystem.png)
 The included event system can be modified by opening its prefab in 'Assets/sxr/Prefabs'. Here user's can specify certain actionmap action's for the available commands. The default event system is set up so both mouse/keyboard and VR controllers can be used to provide input.  
