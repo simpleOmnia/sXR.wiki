@@ -9,21 +9,23 @@ Each of sxr's functions has an associated docstring. A list of all functions wit
 Note: Most commands can be completed with a string version of a parameter. For example, using "sxr.PlaySound("mySound")" would search through all 'Resources' folders for a file named "mySound.xxx". For files, the file type extension is not included in the input string (i.e. the string should be "mySound" and not "mySound.mp3"). GameObjects, timers, sounds, images, and shaders can all be accessed by name in their various functions.
 
 # Using SimpleXR
-To use sXR's functions, you replace the scene's "Main Camera" with the sxr.prefab found in 'Assets/sxr/Prefabs/' folder. The prefab is composed of five components. 
+To use sXR's functions, you replace the scene's "Main Camera" with the sxr_prefab by right-clicking in the hierarchy to add a GameObject and clicking on simpleXR->sxr_prefab. It requires resources to be loaded into the asset folder. You may need to click to add the prefab twice if the assets didn't automatically load in upon installation. 
+
+The prefab is composed of five components. 
 
 ## Experimenter Screen
 ![exp screen](https://github.com/unity-sXR/ReadmeImages/blob/main/experimenterScreen.png)
 The experimenter's screen starts with the screen shown above. Here the researcher can specify the subject number and which Phase/Block/Trial to start on. After the start button is pressed, the "StartScreen" is hidden and the five "DisplayText" boxes are displayed on the experimenter's screen (but not the participants!). By default, Textbox1 contains the current "[Phase]-Block: trial(step)", Textbox2 contains the player's position, and Textbox3 displays the time remaining in the trial timer. Textbox4 and 5 can be changed with the "sxr.ChangeExperimenterTextbox" command and specifying the Textbox number. It is possible to override Textbox 1-3 by using the "sxr.UseDefaultExperimenterTextboxes" function.  
 
-## Output Camera Assembly
+## UI Camera Assembly
 ![output assembly](https://github.com/unity-sXR/ReadmeImages/blob/main/outputCameraAssembly.png)
-The output camera is the main camera, and does not display anything besides UI elements and has two associated canvases. In the main canvas, video from the VR camera is displayed on the "VRcamera" UI component. This is to facilitate easier processing of the video input and a more robust user interface. The main canvas also has many available spots to display images or text with "sxr.DisplayImage" and "sxr.DisplayText". 
+The output camera is the main camera, and does not display anything besides UI elements and has two associated canvases. The main canvas also has many available spots to display images or text with "sxr.DisplayImage" and "sxr.DisplayText". If SXR_USE_SINGLE_PASS is enabled, video from the VR camera is displayed on the "VRcamera" UI component. This is to facilitate easier processing of the video input and a more robust user interface. 
 
 The output camera assembly also contains the input canvas. This canvas is enabled when the user calls for an input with "sxr.InputSlider()" or "sxr.InputDropdown()". When enabled, the controllers gain laser pointers to click and drag the slider or make a selection on the dropbox. 
 
 ## VR Camera Assembly
 ![vr assembly](https://github.com/unity-sXR/ReadmeImages/blob/main/vrCameraAssembly.png)
-The VR camera assembly contains the vr camera and representations of the left and right controllers. The model for controllers can be changed, but the naming scheme should remain the same or certain functions (like "sxr.MakeObjectGrabbable()") will not work properly. The output from the VR camera in this assembly is passed to the output camera as a render texture. 
+The VR camera assembly contains the vr camera and representations of the left and right controllers. The model for controllers can be changed, but the naming scheme should remain the same or certain functions (like "sxr.MakeObjectGrabbable()") will not work properly. 
 
 ## sXR Backend
 ![back](https://github.com/unity-sXR/ReadmeImages/blob/main/sxrBackend.png)
