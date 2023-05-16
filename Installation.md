@@ -4,4 +4,5 @@ Installation has been extremely streamlined.  Use Package Manager -> Add from Gi
 
 
 After installing the package, simply replace the scene's camera with sxr_prefab and you're good to go (you may need to add it twice if the sXR Assets aren't automatically installed): 
+
 ![Prefab](https://github.com/simpleOmnia/ReadmeImages/blob/main/sxr%20prefab.gif)
